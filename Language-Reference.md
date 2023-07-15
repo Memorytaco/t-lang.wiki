@@ -52,9 +52,13 @@ expression := name
             | literal
             | expression_type
             | expression expression_annotation
+            | expression_let
+            | expression_lambda
 
 expression_type := "@" (#type_literal | #type_name | #type_quantifier | "(" #type ")")
 expression_annotation := ":" #type
+
+expression_let := "let" #pattern "=" expression "in" expression
 
 expression_lambda := equation_line | equation_group
 equation_line := "\" [name+ ";;"] #pattern {"," #pattern} "=" expression
