@@ -80,4 +80,16 @@ digit := "0" ... "9"
 ## Expression
 
 - name: `name1`, `_name2`, `name_1_name3`, `___name4`
-- literal: `"this is a string"`, `32`, `23.2`
+- string and number literal: `"this is a string"`, `32`, `23.2`
+  > there is no escape token in string literal, we may add it later
+- record: `{a = _a_name, b = 32}`, `{ job = "student", age = 32 }`
+- one line lambda: `\ ?a = a`, `\ 32 = "it is 32"`, `\ a;; (?a : a) = a `, `\ ;; ?x, ?y = x + y`
+  > operator like `+` has its own rule and acts like a syntax sugar. we introduce it in another section.
+- multi line lambda:
+  - `[ ?f, ?a = f a ]`
+  - `[ 0 = "it is zero" | ?a = "it is number: " <> toString a ]`
+  - ```
+     [ 0 | 1 | 2 | 3 = "it is from 0 to 3"
+     | _ = "number above 3"
+     ]
+    ```
