@@ -50,10 +50,13 @@ selector := "." name
 
 expression := name
             | literal
+            | expression_group
             | expression_type
             | expression expression_annotation
             | expression_let
             | expression_lambda
+
+expression_group := "(" expression ")
 
 expression_type := "@" (#type_literal | #type_name | #type_quantifier | "(" #type ")")
 expression_annotation := ":" #type
