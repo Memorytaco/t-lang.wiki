@@ -96,3 +96,13 @@ digit := "0" ... "9"
      | _ = "number above 3"
      ]
     ```
+- local let definition:
+  - ```
+    let ?a = 32 in a + 6
+    ```
+  - ```
+    let ?name = "Polo";;
+        ?age = 32 : int;;
+        ?compute = [ ( ?x, ?y : int ), ?inc = (x, y + inc) ]
+    in { name = name, age = age, count = compute
+    ```
